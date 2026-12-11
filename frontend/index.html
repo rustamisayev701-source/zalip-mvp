@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZALIP — Что посмотреть за 15 секунд</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="bg-glow bg-glow--red"></div>
+  <div class="bg-glow bg-glow--purple"></div>
+
+  <div class="app-shell">
+    <!-- Боковая стеклянная панель -->
+    <aside class="sidebar glass">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span class="brand-name">ZALIP</span>
+        <span class="brand-badge">15s</span>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-btn active" data-tab="feed" type="button">
+          <span>Лента</span>
+        </button>
+        <button class="nav-btn" id="openPanicBtn" type="button">
+          <span>Выбери за меня</span>
+        </button>
+        <button class="nav-btn" data-tab="saved" type="button">
+          <span>Смотрю</span>
+          <span class="saved-count" id="savedCount">0</span>
+        </button>
+        <button class="nav-btn" data-tab="likes" type="button">
+          <span>Лайки</span>
+          <span class="saved-count" id="likesCount">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="limit-card glass-soft">
+          <div class="limit-top">
+            <span>Шортсы сегодня</span>
+            <strong id="swipesLeftText">8 / 8</strong>
+          </div>
+          <div class="limit-bar">
+            <div class="limit-fill" id="swipesMeterFill"></div>
+          </div>
+          <p class="limit-hint">Бесплатный дневной лимит</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Основная область -->
+    <main class="main-area">
+      <section class="tab-view active" id="tab-feed">
+        <div class="feed-stage">
+          <div class="shorts-info-left" id="shortsInfoLeft">
+            <!-- Рендерится через app.js -->
+          </div>
+
+          <div class="reel-card glass" id="reelCard">
+            <!-- Рендерится через app.js -->
+          </div>
+
+          <div class="shorts-actions-right" id="shortsActionsRight">
+            <!-- Рендерится через app.js -->
+          </div>
+
+          <div class="desktop-controls">
+            <button class="circle-btn glass" id="prevReelBtn" type="button" title="Предыдущий (↑)">↑</button>
+            <button class="circle-btn glass" id="nextReelBtn" type="button" title="Следующий (↓)">↓</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-view" id="tab-saved">
+        <div class="saved-wrap">
+          <h1>Мой список «Смотрю»</h1>
+          <p class="saved-sub">То, что зацепило за 15 секунд</p>
+          <div class="saved-grid" id="savedGrid"></div>
+        </div>
+      </section>
+
+      <section class="tab-view" id="tab-likes">
+        <div class="saved-wrap">
+          <h1>Понравилось</h1>
+          <p class="saved-sub">Тизеры, которым ты поставил лайк</p>
+          <div class="saved-grid" id="likesGrid"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Модальное окно: Режим паники -->
+  <div class="modal-backdrop" id="panicModal" aria-hidden="true">
+    <div class="modal-card glass">
+      <button class="modal-close" data-close="panicModal" type="button">✕</button>
+      <div class="modal-tag">⚡ Режим паники</div>
+      <h2>Не можешь выбрать?</h2>
+      <p class="modal-sub">Выбери настроение — я включу подходящий 15-сек тизер.</p>
+      <div class="mood-grid">
+        <button class="mood-btn glass-soft" data-mood="adrenaline" type="button">
+          <span>🔥</span><strong>Напряжённо</strong><small>Триллеры и экшн</small>
+        </button>
+        <button class="mood-btn glass-soft" data-mood="mindblow" type="button">
+          <span>🤯</span><strong>Взрыв мозга</strong><small>Сай-фай и тайны</small>
+        </button>
+        <button class="mood-btn glass-soft" data-mood="chill" type="button">
+          <span>🍿</span><strong>На 20 минут</strong><small>Лёгкое под ужин</small>
+        </button>
+        <button class="mood-btn glass-soft" data-mood="audio" type="button">
+          <span>🎧</span><strong>Фоном в уши</strong><small>Аудио-истории</small>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно: Лимит исчерпан -->
+  <div class="modal-backdrop" id="limitModal" aria-hidden="true">
+    <div class="modal-card glass">
+      <button class="modal-close" data-close="limitModal" type="button">✕</button>
+      <div class="modal-tag">👑 Лимит на сегодня</div>
+      <h2>8 шортсов просмотрено</h2>
+      <p class="modal-sub">Дневной бесплатный лимит исчерпан. Скоро здесь появится подписка для безлимитного доступа.</p>
+      <button class="primary-btn" id="resetLimitDemoBtn" type="button">
+        Сбросить лимит (демо)
+      </button>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
